@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare Connect — Online Booking Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0A0A12;
+  --bg-soft:#121427;
+  --surface:#15182D;
+  --surface-2:#1C2140;
+  --surface-3:#23284A;
+  --text:#F5F7FF;
+  --muted:#A6A9C6;
+  --border:rgba(255,255,255,0.10);
+  --indigo:#6366F1;
+  --indigo-soft:#818CF8;
+  --cyan:#06B6D4;
+  --cyan-soft:#67E8F9;
+  --amber:#F59E0B;
+  --amber-soft:#FBD38D;
+  --emerald:#10B981;
+  --emerald-soft:#7CF1C2;
+  --ring:rgba(99,102,241,0.35);
+  --shadow:0 24px 80px rgba(0,0,0,0.45);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(99,102,241,0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(6,182,212,0.12), transparent 28%),
+    linear-gradient(180deg, #0A0A12 0%, #0D1020 100%);
+  color:var(--text);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(180deg, rgba(0,0,0,0.38), transparent 85%);
+}
+a{color:inherit}
+
+/* NAV */
+nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 3rem;
+  background:rgba(10,10,18,0.78);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:200;
+}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-icon{
+  width:38px;height:38px;
+  background:linear-gradient(135deg, var(--indigo), var(--cyan));
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(99,102,241,0.25);
+}
+.nav-logo-icon svg{width:20px;height:20px;fill:white}
+.nav-logo-text{font-family:'Instrument Serif',serif;font-size:1.3rem;color:var(--text)}
+.nav-logo-text span{color:var(--cyan)}
+.nav-links{display:flex;gap:2rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{text-decoration:none;font-size:0.9rem;color:var(--muted);transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  background:linear-gradient(135deg, var(--indigo), var(--cyan));
+  color:white;padding:0.65rem 1.35rem;border-radius:999px;font-size:0.875rem;font-weight:700;
+  text-decoration:none;box-shadow:0 12px 30px rgba(99,102,241,0.22);transition:transform 0.2s, opacity 0.2s
+}
+.nav-cta:hover{transform:translateY(-1px);opacity:0.95}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1.05fr 0.95fr;gap:0;min-height:560px}
+.hero-left{
+  background:
+    radial-gradient(circle at top right, rgba(6,182,212,0.22), transparent 24%),
+    linear-gradient(145deg, #0A0A12 0%, #10142A 100%);
+  padding:4.5rem 3rem;
+  display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;
+}
+.hero-left::before{
+  content:'';position:absolute;width:460px;height:460px;
+  background:radial-gradient(circle, rgba(99,102,241,0.22) 0%, rgba(99,102,241,0.05) 38%, transparent 72%);
+  top:-160px;right:-140px;pointer-events:none
+}
+.hero-left::after{
+  content:'';position:absolute;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle, rgba(245,158,11,0.15), transparent 70%);
+  left:-70px;bottom:-100px;pointer-events:none
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(6,182,212,0.10);border:1px solid rgba(6,182,212,0.22);color:var(--cyan-soft);
+  font-size:0.78rem;padding:0.38rem 0.92rem;border-radius:999px;margin-bottom:1.5rem;width:fit-content
+}
+.hero-pill-dot{width:7px;height:7px;background:var(--emerald);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.45;transform:scale(0.88)}}
+.hero h1{
+  font-family:'Instrument Serif',serif;font-size:clamp(2.8rem, 5vw, 4.3rem);
+  color:white;line-height:1.06;margin-bottom:1rem;max-width:10ch;letter-spacing:-0.02em
+}
+.hero h1 em{color:#8CF5FF;font-style:italic}
+.hero-sub{font-size:1rem;color:rgba(245,247,255,0.72);line-height:1.8;margin-bottom:2rem;max-width:480px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-white,.btn-ghost{min-height:48px}
+.btn-white{
+  background:linear-gradient(135deg, #F5F7FF, var(--cyan-soft));
+  color:#0A0A12;padding:0.8rem 1.7rem;border-radius:12px;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;transition:transform 0.2s, box-shadow 0.2s
+}
+.btn-white:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(255,255,255,0.08)}
+.btn-ghost{
+  background:transparent;color:white;padding:0.8rem 1.7rem;border-radius:12px;font-weight:500;font-size:0.9rem;
+  border:1px solid rgba(255,255,255,0.16);cursor:pointer;transition:border-color 0.2s, background 0.2s
+}
+.btn-ghost:hover{border-color:rgba(6,182,212,0.5);background:rgba(6,182,212,0.08)}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.08)}
+.hero-stat-num{font-family:'Instrument Serif',serif;font-size:1.75rem;color:white}
+.hero-stat-label{font-size:0.78rem;color:rgba(245,247,255,0.55);margin-top:2px}
+
+.hero-right{
+  background:linear-gradient(180deg, rgba(18,20,39,0.82), rgba(21,24,45,0.92));
+  padding:2.5rem;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--border)
+}
+.booking-card{
+  background:linear-gradient(180deg, rgba(21,24,45,0.96), rgba(27,31,58,0.96));
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius:22px;padding:1.75rem;width:100%;max-width:430px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.booking-card::before{
+  content:'';position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle, rgba(99,102,241,0.2), transparent 68%);pointer-events:none
+}
+.booking-card-title{font-family:'Instrument Serif',serif;font-size:1.45rem;color:var(--text);margin-bottom:0.25rem}
+.booking-card-sub{font-size:0.85rem;color:var(--muted);margin-bottom:1.5rem}
+.form-field{margin-bottom:1rem}
+.form-field label{display:block;font-size:0.75rem;font-weight:700;color:#BAC0DE;margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.7px}
+.form-field input,.form-field select{
+  width:100%;padding:0.8rem 0.95rem;
+  border:1px solid rgba(255,255,255,0.10);border-radius:12px;
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text);background:rgba(255,255,255,0.03);outline:none;
+  transition:border-color 0.2s, box-shadow 0.2s, background 0.2s
+}
+.form-field input::placeholder{color:#8B90B2}
+.form-field input:focus,.form-field select:focus{border-color:var(--indigo);box-shadow:0 0 0 4px var(--ring);background:rgba(255,255,255,0.05)}
+.form-field select option{color:#0A0A12}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.doctor-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.doctor-card{
+  border:1.5px solid rgba(255,255,255,0.10);border-radius:14px;padding:0.75rem 0.8rem;cursor:pointer;transition:all 0.2s;
+  background:rgba(255,255,255,0.02)
+}
+.doctor-card:hover{border-color:rgba(6,182,212,0.55);transform:translateY(-1px)}
+.doctor-card.selected{border-color:rgba(6,182,212,0.7);background:rgba(6,182,212,0.08);box-shadow:0 0 0 1px rgba(6,182,212,0.1) inset}
+.doctor-card-name{font-size:0.84rem;font-weight:700;color:var(--text)}
+.doctor-card-spec{font-size:0.72rem;color:var(--muted);margin-top:2px}
+.doctor-card-avail{font-size:0.72rem;color:var(--emerald);margin-top:4px}
+.time-slots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+.slot{
+  padding:0.45rem 0.78rem;border:1px solid rgba(255,255,255,0.10);border-radius:999px;font-size:0.8rem;cursor:pointer;
+  transition:all 0.2s;color:#C8CCE6;background:rgba(255,255,255,0.02)
+}
+.slot:hover{border-color:rgba(245,158,11,0.7);color:var(--amber-soft)}
+.slot.selected{background:linear-gradient(135deg, var(--indigo), var(--cyan));border-color:transparent;color:white;box-shadow:0 10px 24px rgba(99,102,241,0.18)}
+.slot.full{background:rgba(255,255,255,0.03);color:#6F7497;cursor:not-allowed;text-decoration:line-through}
+.book-btn{
+  width:100%;background:linear-gradient(135deg, var(--indigo), var(--cyan));color:white;padding:0.92rem;border-radius:14px;border:none;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:transform 0.2s, box-shadow 0.2s;margin-top:0.25rem;
+  box-shadow:0 16px 34px rgba(99,102,241,0.2)
+}
+.book-btn:hover{transform:translateY(-1px);box-shadow:0 18px 38px rgba(6,182,212,0.2)}
+
+/* SECTIONS */
+.services,.doctors,.process,.testimonials{padding:5rem 3rem}
+.services{background:linear-gradient(180deg, rgba(13,16,32,0.92), rgba(10,10,18,0.98))}
+.doctors{background:linear-gradient(180deg, rgba(21,24,45,0.96), rgba(13,16,32,0.96))}
+.process{background:linear-gradient(180deg, rgba(10,10,18,0.96), rgba(18,20,39,0.96))}
+.testimonials{background:linear-gradient(180deg, rgba(9,11,22,1), rgba(15,18,36,1))}
+.section-eyebrow{font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:0.75rem}
+.section-title{font-family:'Instrument Serif',serif;font-size:clamp(2rem, 3vw, 2.7rem);color:var(--text);margin-bottom:0.5rem;letter-spacing:-0.02em}
+.section-sub{font-size:1rem;color:var(--muted);margin-bottom:3rem;max-width:560px;line-height:1.7}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.service-card{
+  border:1px solid rgba(255,255,255,0.10);border-radius:16px;padding:1.5rem;transition:all 0.25s;cursor:pointer;position:relative;overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015))
+}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg, var(--indigo), var(--cyan));transform:scaleX(0);transition:transform 0.25s}
+.service-card:hover{border-color:rgba(6,182,212,0.35);box-shadow:0 16px 40px rgba(0,0,0,0.28);transform:translateY(-3px)}
+.service-card:hover::after{transform:scaleX(1)}
+.service-icon{
+  width:46px;height:46px;
+  background:linear-gradient(135deg, rgba(99,102,241,0.18), rgba(6,182,212,0.16));
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:20px
+}
+.service-name{font-weight:700;font-size:0.98rem;color:var(--text);margin-bottom:0.4rem}
+.service-desc{font-size:0.84rem;color:var(--muted);line-height:1.7}
+.service-link{display:inline-flex;align-items:center;gap:4px;font-size:0.8rem;color:var(--cyan-soft);margin-top:0.9rem;font-weight:700}
+
+/* DOCTORS */
+.doctors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.doc-card{
+  background:linear-gradient(180deg, rgba(21,24,45,0.96), rgba(28,33,64,0.88));
+  border-radius:18px;padding:1.5rem;border:1px solid rgba(255,255,255,0.10);transition:transform 0.2s, box-shadow 0.2s
+}
+.doc-card:hover{box-shadow:0 20px 44px rgba(0,0,0,0.3);transform:translateY(-3px)}
+.doc-avatar{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:1.3rem;color:white;margin-bottom:1rem;box-shadow:0 16px 34px rgba(0,0,0,0.25)}
+.doc-name{font-weight:700;font-size:1.02rem;color:var(--text)}
+.doc-spec{font-size:0.84rem;color:var(--cyan-soft);margin-top:2px;font-weight:700}
+.doc-info{display:flex;gap:1rem;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.08)}
+.doc-meta{font-size:0.78rem;color:var(--muted)}
+.doc-meta strong{display:block;font-size:0.88rem;color:var(--text);font-weight:700}
+.doc-rating{display:flex;align-items:center;gap:6px;margin-top:0.5rem}
+.stars{color:var(--amber);font-size:0.84rem;letter-spacing:1px}
+.rating-text{font-size:0.8rem;color:var(--muted)}
+.avail-badge{display:inline-block;background:rgba(16,185,129,0.12);color:var(--emerald-soft);font-size:0.74rem;padding:4px 10px;border-radius:999px;margin-top:0.85rem;font-weight:700;border:1px solid rgba(16,185,129,0.16)}
+
+/* PROCESS */
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:24px;left:calc(12.5% + 12px);right:calc(12.5% + 12px);height:1px;border-top:2px dashed rgba(6,182,212,0.35);z-index:0}
+.process-step{text-align:center;position:relative;z-index:1}
+.step-circle{
+  width:48px;height:48px;background:linear-gradient(135deg, var(--indigo), var(--cyan));border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:white;font-weight:700;font-size:0.9rem;margin:0 auto 1rem;box-shadow:0 0 0 6px rgba(99,102,241,0.15)
+}
+.step-title{font-weight:700;font-size:0.95rem;color:var(--text);margin-bottom:0.4rem}
+.step-desc{font-size:0.84rem;color:var(--muted);line-height:1.7}
+
+/* TESTIMONIALS */
+.testimonials .section-title{color:white}
+.testimonials .section-sub{color:rgba(245,247,255,0.6)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.testi-card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border:1px solid rgba(255,255,255,0.10);border-radius:18px;padding:1.5rem;box-shadow:0 20px 44px rgba(0,0,0,0.16)
+}
+.testi-text{font-size:0.92rem;color:rgba(245,247,255,0.82);line-height:1.8;font-style:italic;margin-bottom:1.25rem}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{
+  width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg, var(--indigo), var(--cyan));display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;color:white;font-weight:700
+}
+.testi-name{font-size:0.88rem;color:white;font-weight:700}
+.testi-loc{font-size:0.76rem;color:rgba(245,247,255,0.45)}
+
+/* FOOTER */
+footer{
+  background:rgba(10,10,18,0.98);border-top:1px solid rgba(255,255,255,0.08);
+  padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap
+}
+.footer-logo{font-family:'Instrument Serif',serif;color:white;font-size:1.15rem}
+.footer-logo span{color:var(--cyan-soft)}
+.footer-links{display:flex;gap:1.4rem;flex-wrap:wrap}
+.footer-links a{font-size:0.8rem;color:rgba(245,247,255,0.45);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:white}
+.footer-copy{font-size:0.75rem;color:rgba(245,247,255,0.32)}
+
+/* CONFIRM MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,10,18,0.72);backdrop-filter:blur(8px);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.show{display:flex}
+.modal{
+  background:linear-gradient(180deg, rgba(21,24,45,0.98), rgba(28,33,64,0.98));
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius:22px;padding:2.2rem;max-width:440px;width:100%;text-align:center;animation:slideUp 0.3s ease;box-shadow:var(--shadow)
+}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-icon{
+  width:64px;height:64px;background:rgba(16,185,129,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:28px;border:1px solid rgba(16,185,129,0.18)
+}
+.modal-title{font-family:'Instrument Serif',serif;font-size:1.55rem;color:var(--text);margin-bottom:0.5rem}
+.modal-sub{font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:1.4rem}
+.modal-detail{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:1rem;text-align:left;margin-bottom:1.5rem}
+.modal-detail-row{display:flex;justify-content:space-between;gap:1rem;font-size:0.84rem;margin-bottom:0.55rem}
+.modal-detail-row:last-child{margin-bottom:0}
+.modal-detail-label{color:var(--muted)}
+.modal-detail-val{color:var(--text);font-weight:700;text-align:right}
+.modal-close{
+  width:100%;background:linear-gradient(135deg, var(--indigo), var(--cyan));color:white;padding:0.92rem;border-radius:14px;border:none;
+  font-family:'DM Sans',sans-serif;font-weight:700;cursor:pointer;box-shadow:0 14px 30px rgba(99,102,241,0.18)
+}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media (max-width: 1100px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{border-left:none;border-top:1px solid var(--border)}
+  .services-grid,.doctors-grid,.testi-grid,.process-steps{grid-template-columns:repeat(2,1fr)}
+  .process-steps::before{display:none}
+}
+@media (max-width: 720px){
+  nav,.services,.doctors,.process,.testimonials,footer{padding-left:1.2rem;padding-right:1.2rem}
+  .nav-links{gap:1rem}
+  .hero-left,.hero-right{padding:2rem 1.2rem}
+  .services,.doctors,.process,.testimonials{padding-top:4rem;padding-bottom:4rem}
+  .services-grid,.doctors-grid,.testi-grid,.process-steps,.form-row,.doctor-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .btn-white,.btn-ghost{width:100%}
+  footer{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/><path d="M11 7h2v2h2v2h-2v2h-2v-2H9V9h2V7z" fill="none" stroke="white" stroke-width="1.5"/></svg>
+    </div>
+    <div class="nav-logo-text">Medicare<span>Connect</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#doctors">Our Doctors</a>
+    <a href="#process">How It Works</a>
+    <a href="#testimonials">Patient Portal</a>
+    <a href="#booking" class="nav-cta">Book Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="booking">
+  <div class="hero-left">
+    <div class="hero-pill"><span class="hero-pill-dot"></span> Medicare Bulk Billing Available</div>
+    <h1>Your Health,<br>Your Schedule,<br><em>Your Way</em></h1>
+    <p class="hero-sub">Book appointments with trusted GPs, specialists and allied health professionals across Sydney, Melbourne and Brisbane - online, 24/7.</p>
+    <div class="hero-actions">
+      <button class="btn-white">Book Appointment</button>
+      <button class="btn-ghost">Telehealth Consult</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">48+</div><div class="hero-stat-label">Doctors & Specialists</div></div>
+      <div><div class="hero-stat-num">4.9★</div><div class="hero-stat-label">Patient Rating</div></div>
+      <div><div class="hero-stat-num">12k+</div><div class="hero-stat-label">Appointments Booked</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="booking-card">
+      <div class="booking-card-title">Book an Appointment</div>
+      <div class="booking-card-sub">Available today - no referral needed</div>
+
+      <div class="form-field">
+        <label>Select Specialty</label>
+        <select id="specialty">
+          <option>General Practice (GP)</option>
+          <option>Dental</option>
+          <option>Physiotherapy</option>
+          <option>Mental Health</option>
+          <option>Skin / Dermatology</option>
+          <option>Women's Health</option>
+        </select>
+      </div>
+
+      <div style="font-size:0.75rem;font-weight:700;color:#BAC0DE;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:0.5rem">Choose a Doctor</div>
+      <div class="doctor-grid">
+        <div class="doctor-card selected" onclick="selectDoc(this)">
+          <div class="doctor-card-name">Dr. Sarah Kim</div>
+          <div class="doctor-card-spec">General Practice</div>
+          <div class="doctor-card-avail">● Available today</div>
+        </div>
+        <div class="doctor-card" onclick="selectDoc(this)">
+          <div class="doctor-card-name">Dr. James Patel</div>
+          <div class="doctor-card-spec">General Practice</div>
+          <div class="doctor-card-avail">● Available today</div>
+        </div>
+        <div class="doctor-card" onclick="selectDoc(this)">
+          <div class="doctor-card-name">Dr. Lisa Chen</div>
+          <div class="doctor-card-spec">General Practice</div>
+          <div class="doctor-card-avail" style="color:var(--muted)">Tomorrow, 9 AM</div>
+        </div>
+        <div class="doctor-card" onclick="selectDoc(this)">
+          <div class="doctor-card-name">Dr. Mark Evans</div>
+          <div class="doctor-card-spec">General Practice</div>
+          <div class="doctor-card-avail">● Available today</div>
+        </div>
+      </div>
+
+      <div style="font-size:0.75rem;font-weight:700;color:#BAC0DE;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:0.5rem">Available Times - Today</div>
+      <div class="time-slots">
+        <div class="slot full">9:00 AM</div>
+        <div class="slot full">9:30 AM</div>
+        <div class="slot" onclick="selectSlot(this)">10:00 AM</div>
+        <div class="slot selected" onclick="selectSlot(this)">10:30 AM</div>
+        <div class="slot" onclick="selectSlot(this)">11:00 AM</div>
+        <div class="slot" onclick="selectSlot(this)">2:00 PM</div>
+        <div class="slot" onclick="selectSlot(this)">2:30 PM</div>
+        <div class="slot full">3:00 PM</div>
+        <div class="slot" onclick="selectSlot(this)">3:30 PM</div>
+        <div class="slot" onclick="selectSlot(this)">4:00 PM</div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label>First Name</label>
+          <input type="text" placeholder="John" id="fname">
+        </div>
+        <div class="form-field">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith" id="lname">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Medicare Number</label>
+        <input type="text" placeholder="XXXX XXXXX X" id="medicare">
+      </div>
+      <button class="book-btn" onclick="showConfirm()">Confirm Booking</button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services fade-in" id="services">
+  <div class="section-eyebrow">What We Offer</div>
+  <div class="section-title">Comprehensive Healthcare Services</div>
+  <div class="section-sub">From routine check-ups to specialist consultations — all bulk billed through Medicare where eligible.</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🩺</div>
+      <div class="service-name">General Practice</div>
+      <div class="service-desc">Routine check-ups, health assessments, chronic disease management and referrals.</div>
+      <div class="service-link">Book GP →</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🦷</div>
+      <div class="service-name">Dental Care</div>
+      <div class="service-desc">Preventative dentistry, fillings, extractions and cosmetic treatments.</div>
+      <div class="service-link">Book Dental →</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧠</div>
+      <div class="service-name">Mental Health</div>
+      <div class="service-desc">Psychology, counselling and mental health plans under Medicare rebates.</div>
+      <div class="service-link">Book Now →</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💻</div>
+      <div class="service-name">Telehealth</div>
+      <div class="service-desc">Secure video consultations from anywhere in Australia. No travel required.</div>
+      <div class="service-link">Start Consult →</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🦴</div>
+      <div class="service-name">Physiotherapy</div>
+      <div class="service-desc">Injury rehab, sports physio, post-surgical recovery and chronic pain support.</div>
+      <div class="service-link">Book Physio →</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👶</div>
+      <div class="service-name">Women's Health</div>
+      <div class="service-desc">Antenatal care, family planning, pap smears and women's wellness.</div>
+      <div class="service-link">Book Now →</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔬</div>
+      <div class="service-name">Pathology & Tests</div>
+      <div class="service-desc">Blood tests, urinalysis, STI screening and results through the online portal.</div>
+      <div class="service-link">Learn More →</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💊</div>
+      <div class="service-name">Prescriptions</div>
+      <div class="service-desc">Script renewals and e-prescriptions sent directly to your pharmacy.</div>
+      <div class="service-link">Request Script →</div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doctors fade-in" id="doctors">
+  <div class="section-eyebrow">Our Team</div>
+  <div class="section-title">Meet Our Doctors</div>
+  <div class="section-sub">AHPRA-registered professionals with decades of combined experience.</div>
+  <div class="doctors-grid">
+    <div class="doc-card">
+      <div class="doc-avatar" style="background:linear-gradient(135deg, #6366F1, #06B6D4)">SK</div>
+      <div class="doc-name">Dr. Sarah Kim</div>
+      <div class="doc-spec">General Practitioner</div>
+      <div class="doc-info">
+        <div class="doc-meta"><strong>15 yrs</strong>Experience</div>
+        <div class="doc-meta"><strong>Sydney</strong>Location</div>
+        <div class="doc-meta"><strong>Bulk Bill</strong>Medicare</div>
+      </div>
+      <div class="doc-rating"><span class="stars">★★★★★</span><span class="rating-text">4.9 (241 reviews)</span></div>
+      <div class="avail-badge">● Available Today</div>
+    </div>
+    <div class="doc-card">
+      <div class="doc-avatar" style="background:linear-gradient(135deg, #06B6D4, #10B981)">JP</div>
+      <div class="doc-name">Dr. James Patel</div>
+      <div class="doc-spec">General Practitioner</div>
+      <div class="doc-info">
+        <div class="doc-meta"><strong>11 yrs</strong>Experience</div>
+        <div class="doc-meta"><strong>Melbourne</strong>Location</div>
+        <div class="doc-meta"><strong>Bulk Bill</strong>Medicare</div>
+      </div>
+      <div class="doc-rating"><span class="stars">★★★★★</span><span class="rating-text">4.8 (198 reviews)</span></div>
+      <div class="avail-badge">● Available Today</div>
+    </div>
+    <div class="doc-card">
+      <div class="doc-avatar" style="background:linear-gradient(135deg, #F59E0B, #EF4444)">LC</div>
+      <div class="doc-name">Dr. Lisa Chen</div>
+      <div class="doc-spec">Women's Health & GP</div>
+      <div class="doc-info">
+        <div class="doc-meta"><strong>9 yrs</strong>Experience</div>
+        <div class="doc-meta"><strong>Brisbane</strong>Location</div>
+        <div class="doc-meta"><strong>Bulk Bill</strong>Medicare</div>
+      </div>
+      <div class="doc-rating"><span class="stars">★★★★★</span><span class="rating-text">4.9 (312 reviews)</span></div>
+      <div class="avail-badge" style="background:rgba(6,182,212,0.10);color:#9DF0FF;border-color:rgba(6,182,212,0.16)">Telehealth Only</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process fade-in" id="process">
+  <div class="section-eyebrow">How It Works</div>
+  <div class="section-title">Book in 4 Simple Steps</div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-circle">1</div>
+      <div class="step-title">Choose a Service</div>
+      <div class="step-desc">Select your specialty, doctor and preferred appointment type</div>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">2</div>
+      <div class="step-title">Pick a Time</div>
+      <div class="step-desc">View real-time availability and select a time that suits you</div>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">3</div>
+      <div class="step-title">Enter Details</div>
+      <div class="step-desc">Provide your Medicare card and contact information securely</div>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">4</div>
+      <div class="step-title">Get Confirmed</div>
+      <div class="step-desc">Receive SMS and email confirmation with your appointment details</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials fade-in" id="testimonials">
+  <div class="section-eyebrow" style="color:#9DF0FF">Patient Stories</div>
+  <div class="section-title">What Our Patients Say</div>
+  <div class="section-sub">Trusted by thousands of Australians across NSW, VIC and QLD.</div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-text">"Booked a same-day appointment with Dr. Kim in under 2 minutes. The online portal is incredibly easy to use and I got a reminder SMS the morning of my appointment."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">AJ</div>
+        <div><div class="testi-name">Amanda Johnson</div><div class="testi-loc">Sydney, NSW</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-text">"The telehealth feature is a game changer. I renewed my prescription without leaving home. Bulk billed through Medicare too — couldn't be easier."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">MW</div>
+        <div><div class="testi-name">Michael Wang</div><div class="testi-loc">Melbourne, VIC</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-text">"As a busy mum of three, this platform has been a lifesaver. I can book appointments for the whole family in one place. The doctors are wonderful and always on time."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">SR</div>
+        <div><div class="testi-name">Sophie Reynolds</div><div class="testi-loc">Brisbane, QLD</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Medicare<span>Connect</span></div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Use</a>
+    <a href="#">AHPRA Compliance</a>
+    <a href="#">Contact Us</a>
+  </div>
+  <div class="footer-copy">© 2026 MedicareConnect Pty Ltd · ABN 12 345 678 901 · Designed by Jeet Chauhan</div>
+</footer>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <div class="modal-title">Appointment Confirmed!</div>
+    <div class="modal-sub">Your booking has been confirmed. You'll receive an SMS and email shortly with your appointment details.</div>
+    <div class="modal-detail">
+      <div class="modal-detail-row"><span class="modal-detail-label">Doctor</span><span class="modal-detail-val">Dr. Sarah Kim</span></div>
+      <div class="modal-detail-row"><span class="modal-detail-label">Service</span><span class="modal-detail-val">General Practice (GP)</span></div>
+      <div class="modal-detail-row"><span class="modal-detail-label">Date</span><span class="modal-detail-val">Today, June 1 2026</span></div>
+      <div class="modal-detail-row"><span class="modal-detail-label">Time</span><span class="modal-detail-val">10:30 AM</span></div>
+      <div class="modal-detail-row"><span class="modal-detail-label">Billing</span><span class="modal-detail-val">Medicare Bulk Bill ✓</span></div>
+    </div>
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('show')">Done</button>
+  </div>
+</div>
+
+<script>
+function selectDoc(el){
+  document.querySelectorAll('.doctor-card').forEach(d=>d.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function selectSlot(el){
+  if(el.classList.contains('full'))return;
+  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function showConfirm(){
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(e){
+  if(e.target===document.getElementById('modal')){
+    document.getElementById('modal').classList.remove('show');
+  }
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
